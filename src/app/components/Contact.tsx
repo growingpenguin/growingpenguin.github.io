@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useInView } from "motion/react";
 import { useRef } from "react";
-import { Mail, Linkedin, Github, Phone, MapPin, ArrowRight } from "lucide-react";
+import { Linkedin, Github, ArrowRight } from "lucide-react";
 import { FloatingSticker } from "./FloatingSticker";
 
 export function Contact() {
@@ -9,12 +9,6 @@ export function Contact() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const contactLinks = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "gyeongbin.ryoo.gr@dartmouth.edu",
-      href: "mailto:gyeongbin.ryoo.gr@dartmouth.edu",
-    },
     {
       icon: Linkedin,
       label: "LinkedIn",
@@ -26,18 +20,6 @@ export function Contact() {
       label: "GitHub",
       value: "github.com/growingpenguin",
       href: "https://github.com/growingpenguin",
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "603-900-1344",
-      href: "tel:+16039001344",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "Hanover, NH",
-      href: null,
     },
   ];
 
@@ -66,7 +48,9 @@ export function Contact() {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <a
-                href="mailto:gyeongbin.ryoo.gr@dartmouth.edu"
+                href="https://linkedin.com/in/gyeongbin-ryoo"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-accent text-accent-foreground rounded-full text-lg hover:scale-105 transition-transform duration-200 shadow-lg hover:shadow-xl"
               >
                 <span>Get in touch</span>

@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 import { useInView } from "motion/react";
 import { useRef } from "react";
 import { Newspaper, Users, Globe } from "lucide-react";
-import cookingVideo from "../../imports/what_i_cooked_alone_reel_6.mp4";
 
 export function Beyond() {
   const ref = useRef(null);
@@ -75,7 +74,7 @@ export function Beyond() {
             })}
           </div>
 
-          {/* Cooking video */}
+          {/* Closing line */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
@@ -83,14 +82,6 @@ export function Beyond() {
             className="max-w-md mx-auto"
           >
             <div className="bg-card rounded-2xl overflow-hidden shadow-xl border-4 border-white">
-              <video
-                src={cookingVideo}
-                controls
-                className="w-full"
-                poster=""
-              >
-                Your browser does not support the video tag.
-              </video>
               <div className="p-6 bg-accent/5">
                 <p className="text-center text-lg text-foreground/80" style={{ fontFamily: 'var(--font-headline)' }}>
                   Sometimes the best models I train are recipes.

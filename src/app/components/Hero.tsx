@@ -1,28 +1,10 @@
 import { motion } from "motion/react";
-import { ArrowDown, Download } from "lucide-react";
-import { useState } from "react";
-import selfie from "../../imports/image.png";
-import cvPdf from "../../imports/Gyeongbin_Ryoo_cv-1.pdf";
+import { Download } from "lucide-react";
+import cvPdf from "../../imports/Gyeongbin_Ryoo_cv_public.pdf";
 
 export function Hero() {
-  const [clickCount, setClickCount] = useState(0);
-  const [showEasterEgg, setShowEasterEgg] = useState(false);
-
   const scrollToProjects = () => {
     document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleImageClick = () => {
-    const newCount = clickCount + 1;
-    setClickCount(newCount);
-
-    if (newCount === 3) {
-      setShowEasterEgg(true);
-      setTimeout(() => {
-        setShowEasterEgg(false);
-        setClickCount(0);
-      }, 5000);
-    }
   };
 
   return (
@@ -73,7 +55,7 @@ export function Hero() {
       </motion.div>
 
       <div className="max-w-6xl w-full relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="max-w-3xl mx-auto text-center">
           {/* Left: Text content */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -92,7 +74,7 @@ export function Hero() {
               Dartmouth MS CS · 4 published papers · Previously MKS Instruments &amp; Hyundai · Occasionally cooking solo.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap justify-center gap-4">
               <button
                 onClick={scrollToProjects}
                 className="px-8 py-4 bg-accent text-accent-foreground rounded-full hover:scale-105 transition-transform duration-200 shadow-lg hover:shadow-xl"
@@ -110,55 +92,6 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Right: Selfie image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
-          >
-            <div
-              className="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white transform rotate-2 hover:rotate-0 transition-transform duration-300 cursor-pointer"
-              onClick={handleImageClick}
-            >
-              <img
-                src={selfie}
-                alt="Gyeongbin Ryoo (Leah)"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-
-            {/* Easter egg fun fact card */}
-            {showEasterEgg && (
-              <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 20, scale: 0.8 }}
-                className="absolute -bottom-24 left-1/2 transform -translate-x-1/2 bg-accent text-accent-foreground px-6 py-4 rounded-2xl shadow-2xl border-4 border-white z-10 whitespace-nowrap"
-              >
-                <div className="text-center">
-                  <div className="text-2xl mb-2">🎉</div>
-                  <div className="font-bold mb-1">Fun fact!</div>
-                  <div className="text-sm">I debug code and recipes with equal intensity</div>
-                </div>
-              </motion.div>
-            )}
-
-            {/* Decorative arrow */}
-            <motion.div
-              className="absolute -bottom-4 -right-4 text-accent"
-              animate={{
-                y: [0, 10, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              <ArrowDown size={48} strokeWidth={2.5} />
-            </motion.div>
-          </motion.div>
         </div>
       </div>
     </section>
